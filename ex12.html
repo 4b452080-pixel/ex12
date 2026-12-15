@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<title>4B452080 黃怡婕</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  .order-table {margin: 0 auto;width: 85%;max-width: 750px;}
+  .item-img {width: 80px;height: 80px;object-fit: cover;}
+  .qty-input {width: 75px;text-align: center;}
+</style>
+
+<body class="w3-container w3-light-grey">
+
+  <div class="w3-center w3-padding-16">
+    <h2><i class="fa fa-shopping-bag w3-text-blue"></i>訂購單</h2>
+  </div>
+
+  <form onsubmit="alert('訂單已存檔送出！總金額為：$' + document.getElementById('total').innerText); return false;">
+    <table class="w3-table w3-bordered w3-border w3-white w3-card-4 order-table">
+      <tr class=" w3-cyan">
+        <th class="w3-center"><i class="fa fa-tag"></i> 品名</th>
+        <th class="w3-center"><i class="fa fa-picture-o"></i> 圖片</th>
+        <th class="w3-center"><i class="fa fa-usd"></i> 單價</th>
+        <th class="w3-center"><i class="fa fa-sort-numeric-asc"></i> 數量</th>
+        <th class="w3-center"><i class="fa fa-calculator"></i> 小計</th>
+      </tr>
+
+      <tr>
+        <td class="w3-center" style="vertical-align: middle;">原子筆</td>
+        <td class="w3-center"><img class="item-img w3-round" src="pic1.jpg" alt="原子筆"></td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="p1">20</span></td>
+        <td class="w3-center" style="vertical-align: middle;">
+          <input id="q1" name="q1" class="w3-input w3-border qty-input" type="number" value="0" min="0" max="999" oninput="calc();" onchange="calc();">
+        </td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="s1">0</span></td>
+      </tr>
+
+      <tr>
+        <td class="w3-center" style="vertical-align: middle;">筆記本</td>
+        <td class="w3-center"><img class="item-img w3-round" src="pic2.jpg" alt="筆記本"></td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="p2">50</span></td>
+        <td class="w3-center" style="vertical-align: middle;">
+          <input id="q2" name="q2" class="w3-input w3-border qty-input" type="number" value="0" min="0" max="999" oninput="calc();" onchange="calc();">
+        </td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="s2">0</span></td>
+      </tr>
+
+      <tr>
+        <td class="w3-center" style="vertical-align: middle;">便利貼</td>
+        <td class="w3-center"><img class="item-img w3-round" src="pic3.jpg" alt="便利貼"></td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="p3">30</span></td>
+        <td class="w3-center" style="vertical-align: middle;">
+          <input id="q3" name="q3" class="w3-input w3-border qty-input" type="number" value="0" min="0" max="999" oninput="calc();" onchange="calc();">
+        </td>
+        <td class="w3-center" style="vertical-align: middle;"><span id="s3">0</span></td>
+      </tr>
+
+      <tr class="w3-pale-yellow">
+        <td colspan="4" class="w3-right-align"><b><i class="fa fa-shopping-cart"></i> 合計：</b></td>
+        <td class="w3-center w3-text-red"><b><span id="total">0</span></b></td>
+      </tr>
+    </table>
+
+    <div class="w3-center w3-padding-24">
+      <button type="submit" class="w3-button w3-green w3-round w3-large">
+        <i class="fa fa-save"></i> 存檔送出
+      </button>
+    </div>
+  </form>
+
+<footer class="w3-container w3-dark-grey w3-center w3-padding-16 w3-margin-top w3-round" style="width: 85%; max-width: 750px; margin: 20px auto;">
+<p style="margin: 0;"><i class="fa fa-user"></i> 電商二甲 4B452080 黃怡婕</p>
+</footer>
+
+<script>
+function calc() {
+  let price1    = Number(document.getElementById("p1").innerText);
+  let quantity1 = Number(document.getElementById("q1").value);
+
+  let price2    = Number(document.getElementById("p2").innerText);
+  let quantity2 = Number(document.getElementById("q2").value);
+
+  let price3    = Number(document.getElementById("p3").innerText);
+  let quantity3 = Number(document.getElementById("q3").value);
+
+  // 計算小計、總計
+  let subtotal1 = price1 * quantity1;
+  let subtotal2 = price2 * quantity2;
+  let subtotal3 = price3 * quantity3;
+  let total     = subtotal1 + subtotal2 + subtotal3;
+
+  // 顯示小計
+  document.getElementById("s1").innerText = subtotal1;
+  document.getElementById("s2").innerText = subtotal2;
+  document.getElementById("s3").innerText = subtotal3;
+
+  // 顯示總計
+  document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
